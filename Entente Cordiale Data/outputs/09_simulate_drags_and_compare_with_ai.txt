@@ -1,0 +1,14 @@
+% of 500 simulated drags caught, by knots of slowdown
+      seven-feature score  speed-only score  isolation forest, seven features  isolation forest, speed only
+1.0                   0.0               0.2                               0.0                           0.2
+2.0                   0.0               0.6                               0.0                           0.4
+3.0                   0.0               0.8                               0.0                           0.4
+4.0                   0.0               2.0                               0.0                           1.0
+5.0                   0.0               6.4                               0.0                           2.6
+6.0                   0.0              13.8                               0.0                           4.4
+8.0                   0.0              51.6                               0.0                          20.4
+10.0                  0.0              85.2                               0.0                          48.6
+seven-feature score: 0 of 500 caught at 3 knots, 95% Wilson 0.0% to 0.8%
+speed-only score: 4 of 500 caught at 3 knots, 95% Wilson 0.3% to 2.0%
+isolation forest, seven features: 0 of 500 caught at 3 knots, 95% Wilson 0.0% to 0.8%
+isolation forest, speed only: 2 of 500 caught at 3 knots, 95% Wilson 0.1% to 1.4%

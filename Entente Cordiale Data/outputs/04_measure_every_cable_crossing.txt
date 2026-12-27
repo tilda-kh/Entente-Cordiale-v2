@@ -1,0 +1,22 @@
+
+2022-07: 5,757 crossings by 873 ships
+cable_id     balticconnector_fi  elisa_fec_ee  estlink1_fi  estlink2_fi   All
+cls                                                                          
+cargo                       915           821          498          598  2832
+other                        31            52           33           26   142
+passenger                   208           152          187           10   557
+tanker                      581           488          326          453  1848
+tug/service                  48            78           82          170   378
+All                        1783          1591         1126         1257  5757
+
+2021-12: 5,852 crossings by 980 ships
+cable_id     balticconnector_fi  elisa_fec_ee  estlink1_fi  estlink2_fi   All
+cls                                                                          
+cargo                      1026           890          591          671  3178
+other                        56            28           46           43   173
+passenger                   126            79          129            0   334
+tanker                      589           487          330          476  1882
+tug/service                  21            35           81          148   285
+All                        1818          1519         1177         1338  5852
+
+Bornholm, 26 Feb 2022: 135 crossings by 131 ships

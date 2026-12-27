@@ -1,0 +1,12 @@
+Innocent alarms for 'slower for 2+ hours' (95% Poisson interval, both months)
+ knots_slower  cables  july  december  per_week  low  high
+            2       1    59        78      15.5 13.0  18.3
+            3       1    31        44       8.5  6.7  10.6
+            3       2    15        16       3.5  2.4   5.0
+            4       1    19        24       4.9  3.5   6.5
+            4       2     6         7       1.5  0.8   2.5
+
+SIMULATED 3-hour drags at 3 knots slower, like the Eagle S: share each rule catches (95% Wilson)
+  '2 knots slower for 2+ hours': 1,389 of 1,433 = 97% (96% to 98%)
+  '3 knots slower for 2+ hours': 306 of 1,433 = 21% (19% to 24%)
+  '4 knots slower for 2+ hours': 30 of 1,433 = 2% (1% to 3%)

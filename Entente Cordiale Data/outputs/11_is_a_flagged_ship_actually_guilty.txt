@@ -1,0 +1,12 @@
+before a break, even if we caught every real drag: 0.74% of flags are real (95% 0.17 to 2.55)
+
+after a break: 3.9 other ships were there on average. chance it was this ship:
+  ship=0.5, caught=0.1: just being there 13.3%, only one flagged 91.0%
+  ship=0.5, caught=0.5: just being there 13.3%, only one flagged 98.4%
+  ship=0.5, caught=0.9: just being there 13.3%, only one flagged 99.3%
+  ship=0.8, caught=0.1: just being there 21.3%, only one flagged 94.7%
+  ship=0.8, caught=0.5: just being there 21.3%, only one flagged 99.2%
+  ship=0.8, caught=0.9: just being there 21.3%, only one flagged 99.8%
+  ship=0.95, caught=0.1: just being there 25.3%, only one flagged 95.7%
+  ship=0.95, caught=0.5: just being there 25.3%, only one flagged 99.5%
+  ship=0.95, caught=0.9: just being there 25.3%, only one flagged 99.9%

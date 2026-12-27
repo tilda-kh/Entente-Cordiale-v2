@@ -1,0 +1,33 @@
+             crossings  percent_flagged
+cls                                    
+cargo             2832              3.2
+other               93             30.1
+passenger          557              1.4
+tanker            1846              2.1
+tug/service        374             32.4 
+
+               crossings  percent_flagged
+flag                                     
+Estonia              140             12.1
+Finland              964             12.8
+Russia               208              2.4
+open registry       2516              4.1
+other                240              1.2
+other Europe        1634              2.3 
+
+                        odds_ratio    low    high      p
+cls: other                   6.680  2.336  19.100  0.000
+cls: passenger               0.670  0.208   2.156  0.502
+cls: tanker                  0.924  0.574   1.488  0.746
+cls: tug/service             5.512  1.723  17.632  0.004
+cable_id: elisa_fec_ee       2.665  1.356   5.236  0.004
+cable_id: estlink1_fi        0.903  0.386   2.112  0.814
+cable_id: estlink2_fi        0.523  0.215   1.270  0.152
+flag: Estonia                0.234  0.110   0.499  0.000
+flag: Russia                 0.328  0.104   1.036  0.058
+flag: open registry          1.117  0.477   2.612  0.799
+flag: other                  0.485  0.138   1.712  0.261
+flag: other Europe           0.659  0.325   1.336  0.247
+log_length                   0.426  0.230   0.790  0.007
+
+Does flag state matter after adjusting for the rest? Wald chi2 = 21.9, p = 0.0006

@@ -1,0 +1,22 @@
+1. Thresholds from July
+  weekly: score >= 15.04 flags 4 of 5,757 = 0.90 a week (95% Wilson 0.35 to 2.32)
+  monthly: score >= 16.56 flags 1 of 5,757 = 0.23 a week (95% Wilson 0.04 to 1.28)
+
+2. Same thresholds on unseen data (December 2021)
+  weekly: 7 of 5,852 flagged = 1.58 a week (95% Poisson 0.64 to 3.26); two-sided p against the target = 0.221
+  monthly: 0 of 5,852 flagged = 0.00 a week (95% Poisson 0.00 to 0.83); two-sided p against the target = 0.736
+
+3. Same ships cross many times, so resample ships instead of crossings (July, weekly threshold)
+  95% interval: 0.23 to 1.81 flags a week
+
+4. Are the seven features independent? (Fisher: if so, 2 ln(10) x score follows chi-squared, 14 df)
+  crossings above the weekly threshold: 4 seen, 2e-05 expected if independent
+  rank correlations:
+                 duration_s  sog_min  rel_speed  own_drop  status_mismatch  cog_change_deg  max_gap_s
+duration_s             1.00    -0.75      -0.51      0.18             0.13            0.52       0.42
+sog_min               -0.75     1.00       0.69     -0.20            -0.13           -0.44      -0.47
+rel_speed             -0.51     0.69       1.00     -0.07            -0.06           -0.19      -0.35
+own_drop               0.18    -0.20      -0.07      1.00             0.10            0.28       0.06
+status_mismatch        0.13    -0.13      -0.06      0.10             1.00            0.13       0.09
+cog_change_deg         0.52    -0.44      -0.19      0.28             0.13            1.00       0.18
+max_gap_s              0.42    -0.47      -0.35      0.06             0.09            0.18       1.00
