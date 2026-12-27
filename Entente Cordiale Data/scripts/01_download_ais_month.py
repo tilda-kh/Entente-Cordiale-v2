@@ -1,7 +1,5 @@
 # downloads one month of ship positions (AIS) from the åbo akademi archive, only keeps the gulf of finland
-# we used july 2022 + december 2021. ok to run again if it stops, it skips the days you already have
-# source: zenodo doi:10.5281/zenodo.8112336 (CC BY 4.0)
-# run: python scripts/01_download_ais_month.py 2022-07
+# used july 2022 + december 2021 (source: zenodo doi:10.5281/zenodo.8112336 (CC BY 4.0))
 
 import sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +19,6 @@ def read_location(f):
 
 
 def read_metadata(f):
-    # ship names can contain commas, so split into 13 fields and keep the rest as the name
     rows = [line.decode("utf-8", "replace").strip().split(",", 13) for line in f]
     d = pd.DataFrame([r for r in rows if len(r) == 14])[[0, 2, 4, 5, 9, 10, 13]]
     d.columns = ["timestamp", "mmsi", "imo", "shipType", "pointA", "pointB", "name"]
@@ -33,12 +30,12 @@ def save(member):
     out = folder / Path(member).with_suffix(".parquet").name
     if out.exists():
         return f"{out.name} already there"
-    for attempt in range(6):                      # Zenodo often drops long connections
+    for attempt in range(6):                      
         try:
             with RemoteZip(URL, headers=AGENT) as z, z.open(member) as f:
                 d = (read_location if "location" in member else read_metadata)(f)
             d.to_parquet(f"{out}.part", index=False, compression="zstd")
-            Path(f"{out}.part").rename(out)       # a stopped download never leaves a broken file
+            Path(f"{out}.part").rename(out)      
             return f"{out.name} {len(d):,} rows"
         except Exception as e:
             print("retrying", out.name, repr(e)[:80], flush=True)
