@@ -1,6 +1,7 @@
-# would our score have caught the samus swan or the eagle s?
-# samus swan = real AIS. eagle s = rebuilt from the speeds reported in court, bc there's no free track for it
-# run: python scripts/08_score_real_incidents.py
+# Sense check if scoring would have caught real cases
+# samus swan = AIS data
+# eagle s = rebuilt from the speeds reported in court, bc there's no free track for it
+
 
 import json
 import numpy as np
@@ -13,7 +14,6 @@ SAMUS_SWAN = 248363000
 
 
 def eagle_s(speed, drop, slower_than_others):
-    # 2 km corridor crossed at right angles; 1 knot = 0.5144 m/s. Turns and AIS gaps were not reported.
     return dict(duration_s=2000 / (speed * 0.5144), sog_min=speed, own_drop=drop, rel_speed=-slower_than_others,
                 status_mismatch=0, cog_change_deg=np.nan, max_gap_s=np.nan)
 
