@@ -1,6 +1,5 @@
-# gets the cable routes from the official map servers + puts them all in one file (bornholm is from openstreetmap)
-# the gulf of finland ones are rough planning lines, so fine for counting ships but not for exact positions
-# run: python scripts/02_download_cable_routes.py
+# Compiles cable routes from the official map servers 
+# Pls note: gulf of finland ones are rough planning lines (not exact positions)
 
 import json
 from pathlib import Path
