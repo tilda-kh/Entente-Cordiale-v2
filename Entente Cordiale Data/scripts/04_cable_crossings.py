@@ -1,6 +1,4 @@
-# turns the raw positions into one row per cable crossing (speed, time over the cable, turning etc)
-# does july 2022, december 2021 + the samus swan day. takes a few mins
-# run: python scripts/04_measure_every_cable_crossing.py
+# Cleaning positional and cable crossing data
 
 from pathlib import Path
 import pandas as pd
