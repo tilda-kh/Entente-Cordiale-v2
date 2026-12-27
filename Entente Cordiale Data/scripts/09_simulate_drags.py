@@ -1,7 +1,7 @@
-# how much does a ship have to slow down before we catch it? and does machine learning do any better?
-# takes 500 real crossings and pretends the ship is dragging an anchor, so these results are SIMULATED
-# every detector is set to the same false alarm rate (about 1 a week) so it's a fair comparison
-# run: python scripts/09_simulate_drags_and_compare_with_ai.py
+# SIMULATED TEST to see how much s ship has to slow down before flagged. compare with ML. 
+# Use 500 real crossings and pretends the ship is dragging an anchor
+# every detector is set to the same false alarm rate (about 1 a week) to make it a fair comparison
+
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -10,18 +10,17 @@ from sklearn.ensemble import IsolationForest
 from helper_score_and_intervals import *
 
 july = load()
-moving = july[july.cls.isin(["cargo", "tanker"]) & (july.sog_min >= 1)]     # big ships that never stopped
+moving = july[july.cls.isin(["cargo", "tanker"]) & (july.sog_min >= 1)]   
 speed_only = {f: FEATURES[f] for f in ["duration_s", "sog_min", "rel_speed", "own_drop"]}
 
 
 def isolation_forest(normal, features):
-    """machine-learning anomaly detector trained on normal crossings. Higher means more unusual."""
+    """ML detector trained on normal crossings. Higher = more unusual."""
     middle = normal[list(features)].median()
     model = IsolationForest(n_estimators=500, random_state=1).fit(normal[list(features)].fillna(middle))
     return lambda d: -model.score_samples(d[list(features)].fillna(middle))
 
 
-# name: (scoring function, normal crossings that set its threshold)
 detectors = {"seven-feature score": (lambda d: score(july, d), july),
              "speed-only score": (lambda d: score(moving, d, speed_only), moving),
              "isolation forest, seven features": (isolation_forest(july, FEATURES), july),
@@ -31,7 +30,7 @@ ships = moving.dropna(subset=["rel_speed", "own_drop"]).sample(500, random_state
 
 
 def drag(d, knots):
-    """slow the ship by some knots (never below 1): longer over the cable, slower than others and than before."""
+    """slow the ship by x knots (longer over the cable, slower than others and than before)"""
     new = (d.sog_mean - knots).clip(lower=1)
     lost = d.sog_mean - new
     return d.assign(duration_s=d.duration_s * d.sog_mean / new, sog_min=(d.sog_min - knots).clip(lower=1),
