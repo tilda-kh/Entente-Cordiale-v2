@@ -1,21 +1,20 @@
-# helper for 05-11: the score, confidence intervals + loading the data
+# Helper script for scripts 5-11 (score, CI, data loading)
 
 import numpy as np
 import pandas as pd
 from scipy.stats import binomtest, chi2
 
 OUT = "out"
-WEEKS = 31 / 7                       # both months have 31 days
-WEEKLY, MONTHLY = 4, 1               # flags in July that equal about 1 a week and 1 a month
+WEEKS = 31 / 7                       
+WEEKLY, MONTHLY = 4, 1               
 BLUE, ORANGE, GREY = "#257de0", "#f47230", "#777777"
 
-# +1 means high is suspicious, -1 means low is suspicious
+# +1 = high is suspicious and -1 = low is suspicious
 FEATURES = {"duration_s": 1, "sog_min": -1, "rel_speed": -1, "own_drop": 1,
             "status_mismatch": 1, "cog_change_deg": 1, "max_gap_s": 1}
 
 
 def tail_share(ref, x, sign):
-    """share of reference crossings at least as extreme as x (an empirical p-value). Missing gives 1."""
     ref = np.sort(sign * ref.dropna().values.astype(float))
     x = sign * np.asarray(x, dtype=float)
     share = 1 - np.searchsorted(ref, x) / len(ref)
