@@ -1,7 +1,6 @@
-# what score would give 1 false alarm a week / month / year?
-# one month is too short to just count these, so fit a generalised pareto (extreme value theory) to the top scores
-# spoiler: doesn't really work for the yearly one, it goes above the max possible score
-# run: python scripts/06_estimate_rare_alarm_thresholds.py
+# Look at what score would give 1 false alarm a week / month / year?
+# Fitted a generalised pareto to top scores
+
 
 import numpy as np
 import pandas as pd
