@@ -1,6 +1,6 @@
-# fairness check: which innocent ships end up in the top 5% of scores? (type, size, cable, flag state)
+# look at which innocent ships end up in the top 5% of scores? (type, size, cable, flag state)
 # logistic regression, with errors clustered by ship bc the same ships cross loads of times
-# run: python scripts/07_who_gets_wrongly_flagged.py
+
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -8,7 +8,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from helper_score_and_intervals import *
 
-# first three digits of the MMSI give the flag state (ITU list)
+# flag state (ITU list)
 FLAGS = {"Finland": [230], "Estonia": [276], "Russia": [273],
          "other Europe": [211, 218, 219, 220, 226, 231, 232, 235, *range(238, 242), 244, 245, 246, 247, 253, 255,
                           257, 258, 259, 261, 263, 265, 266, 275, 277],
