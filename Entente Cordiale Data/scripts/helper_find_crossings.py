@@ -1,4 +1,4 @@
-# helper for 04 + 10: finds every time a ship passes over a cable and works out the 7 features
+# helper for scripts 4/10 (finds when ship passes over cable and calc the 7 features)
 
 import json
 import duckdb
@@ -8,7 +8,7 @@ import shapely
 from pyproj import Transformer
 from shapely.geometry import shape
 
-CORRIDOR, NEARBY, HALF_HOUR = 1_000, 10_000, 1_800      # metres, metres, seconds
+CORRIDOR, NEARBY, HALF_HOUR = 1_000, 10_000, 1_800      
 
 
 def load_cables(region, epsg):
@@ -21,7 +21,7 @@ def load_cables(region, epsg):
 
 
 def load_positions(files, line, epsg):
-    """cleaned positions within 11 km of a cable. Message gaps are measured on each ship's whole track."""
+    """cleaned positions within 11 km of a cable."""
     to_deg = Transformer.from_crs(epsg, 4326, always_xy=True).transform_bounds
     x0, y0, x1, y1 = to_deg(*shapely.buffer(line, 15_000).bounds)
     d = duckdb.sql(f"""
