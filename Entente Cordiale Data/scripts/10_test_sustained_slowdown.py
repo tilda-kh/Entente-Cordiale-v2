@@ -1,7 +1,6 @@
-# different idea: instead of single crossings, look for big ships that suddenly go slower for hours + cross cables
+# looks at big ships that suddenly go slower for hours + cross cables
 # counts how many innocent ships set it off, then SIMULATES 3 hour drags to see how many it would catch
 # needs the raw data from script 01
-# run: python scripts/10_test_sustained_slowdown_rule.py
 
 import duckdb
 import numpy as np
@@ -11,7 +10,7 @@ from pyproj import Transformer
 from helper_find_crossings import load_cables
 from helper_score_and_intervals import *
 
-# lon, lat of the main ports (approximate): ships slow down near them for ordinary reasons
+# lon, lat of the main ports (approx). note that ships slow down near them for ordinary reasons
 PORTS = [(24.95, 60.16), (25.19, 60.21), (25.55, 60.30), (24.00, 60.04), (22.97, 59.82), (26.95, 60.46),
          (27.18, 60.55), (24.77, 59.45), (25.00, 59.50), (24.05, 59.35), (26.53, 59.52), (27.73, 59.40)]
 to_m = Transformer.from_crs(4326, 3067, always_xy=True).transform
@@ -20,7 +19,7 @@ cables = load_cables("gulf", 3067)
 
 
 def load_tracks(month):
-    """big cargo ships and tankers in 5-minute steps, with their steady speed over the 2 hours before."""
+    """Look at big cargo ships and tankers in 5-minute steps, with their speed over the 2 hours before."""
     d = duckdb.sql(f"""
         with big as (select mmsi from read_parquet('data/abo_{month}/*-metadata.parquet') group by mmsi
             having arg_max(shipType, timestamp) between 70 and 89 and arg_max(pointA + pointB, timestamp) >= 50)
@@ -34,19 +33,19 @@ def load_tracks(month):
     d["over_cable"] = np.any([shapely.distance(points, c) <= 1000 for c in cables.values()], axis=0)
     past = d.set_index("time").groupby("mmsi").sog.rolling("120min", closed="left")
     steady = (past.min().values >= 5) & (past.count().values >= 18)
-    d["before"] = np.where(steady, past.median().values, np.nan).round(3)     # rounding keeps ties exact
+    d["before"] = np.where(steady, past.median().values, np.nan).round(3)    
     return d
 
 
 def slow_length(sog, step, at_sea, limit):
-    """steps in a row that stay at or below the speed limit, still moving, at sea, no gap over 15 minutes."""
+    """steps in a row that stay at/below the speed limit"""
     ok = (sog <= limit) & (sog >= 1) & at_sea
     ok[1:] &= np.diff(step) <= 3
     return len(ok) if ok.all() else int(ok.argmin())
 
 
 def find_episodes(d, drop):
-    """every time a steadily cruising ship becomes at least `drop` knots slower for 30 minutes or more."""
+    """when ship becomes at least `drop` knots slower for 30 minutes or more."""
     rows = []
     for mmsi, g in d.groupby("mmsi"):
         sog, step, sea, before = (g[c].values for c in ["sog", "step", "at_sea", "before"])
@@ -64,13 +63,13 @@ def find_episodes(d, drop):
 
 
 def share_caught(d, knots, drop):
-    """SIMULATED: from the moment a cruising ship reaches a cable, sail `knots` slower for 3 hours."""
+    """SIMULATED: When cruising ship reaches a cable, sail `knots` slower for 3 hours."""
     caught = []
     for _, g in d.groupby("mmsi"):
         start = np.flatnonzero(g.over_cable & g.at_sea & g.before.notna())
         if len(start) and len(g) >= start[0] + 36:
             w = g.iloc[start[0]:start[0] + 36]
-            if w.step.iloc[-1] - w.step.iloc[0] <= 40 and w.at_sea.all():      # 3 hours at sea without big gaps
+            if w.step.iloc[-1] - w.step.iloc[0] <= 40 and w.at_sea.all():      
                 sog = np.maximum(w.sog.values - knots, 1).round(3)
                 caught.append(slow_length(sog, w.step.values, w.at_sea.values, round(w.before.iloc[0] - drop, 3)) >= 24)
     return sum(caught), len(caught)
